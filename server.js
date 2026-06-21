@@ -25,7 +25,11 @@ const LOCATIONS = {
   },
 };
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
 app.get('/api/locations', (_req, res) => {
   res.json(Object.values(LOCATIONS).map(({ id, name, region }) => ({ id, name, region })));
